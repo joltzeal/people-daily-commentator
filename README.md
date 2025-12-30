@@ -1,36 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 人日评论员 - 观点加密终端
 
-## Getting Started
+🌟 项目简介
 
-First, run the development server:
+本工具的设计初衷是提供一种幽默且安全的方式来传输信息。
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## 📖 编解码原理
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+本项目采用自定义的  **Base8 编码算法** ：
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. **字节转换** ：使用 `TextEncoder` 将输入字符串转换为 UTF-8 字节流。
+2. **位流处理** ：将字节流转换为二进制位串（Bitstream）。
+3. **映射逻辑** ：
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+* 每 3 个比特（bit）为一个组（$2^3 = 8$）。
+* 将这 3 位二进制值（000 - 111）映射到预定义的 8 种表情。
 
-## Learn More
+1. **填充机制** ：若位串长度不是 3 的倍数，在末尾补充 0 以确保对齐。
 
-To learn more about Next.js, take a look at the following resources:
+### 表情映射表
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| 二进制  | 表情   | 二进制  | 表情       |
+| ------- | ------ | ------- | ---------- |
+| `000` | [赞]   | `100` | [666]      |
+| `001` | [玫瑰] | `101` | [一起加油] |
+| `010` | [鼓掌] | `110` | [给力]     |
+| `011` | [爱心] | `111` | [强]       |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 🚀 快速开始
 
-## Deploy on Vercel
+1. **进入终端** ：打开应用后，首先需阅读并确认免责声明。
+2. **选择模式** ：通过顶部切换卡选择“观点编码”或“序列解码”。
+3. **输入内容** ：
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+* 编码模式下：输入您想说的文字。
+* 解码模式下：粘贴收到的表情序列。
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. **获取结果** ：系统会自动生成结果，点击“复制全文”即可使用。
+
+## ⚠️ 注意事项
+
+* **字数限制** ：由于表情编码的体积约为原文本的 3-5 倍，建议编码的原文不要过长，以免超出平台限制。
+* **格式要求** ：解码时请确保表情序列完整，不要随意删减方括号或表情内容，否则可能导致解析失败。
+
+*本工具仅供交流学习使用，请自觉遵守相关法律法规。*
